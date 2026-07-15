@@ -13,7 +13,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "portal"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "adf54d9b-586e-4a7f-bf47-721b13280878"
 
 # Uploaded documents. Local dev simulates this bucket with no setup.
 [[r2_buckets]]
