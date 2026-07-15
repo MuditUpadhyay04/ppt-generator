@@ -1,0 +1,28 @@
+# Presentation Portal — Cloudflare Worker + static SPA.
+name = "presentation-portal"
+main = "src/worker/index.ts"
+compatibility_date = "2025-06-01"
+
+# Static SPA (src/web) is served automatically; the Worker handles /api/*.
+[assets]
+directory = "./src/web"
+binding = "ASSETS"
+
+# Job state + full conversation live here (Cloudflare's SQLite).
+# Local dev uses a local DB automatically; replace the id after `wrangler d1 create portal`.
+[[d1_databases]]
+binding = "DB"
+database_name = "portal"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Uploaded documents. Local dev simulates this bucket with no setup.
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "portal-files"
+
+# Non-secret config. Secrets (tokens, Google creds, Resend key) are set with
+# `wrangler secret put NAME` for prod, or in .dev.vars for local dev.
+[vars]
+DRIVE_ROOT_FOLDER_ID = ""
+UNCLE_EMAIL = ""
+OPERATOR_EMAIL = ""
